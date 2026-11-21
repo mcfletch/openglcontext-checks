@@ -23,7 +23,8 @@ Keys:
   the programs run by path whose module level is their start-up and which
   OGC161 does not run on, is empty unless the project names its programs.
   The `loader` scope (the modules that read values and file names out of a
-  document) and the `pass` scope (the modules that draw) are empty unless
+  document), the `pass` scope (the modules that draw) and the `boundary` scope
+  (the modules OGC171 keeps from importing a graphics API) are empty unless
   the project names them.
 - `sanctioned`: a table of rule code to the qualified names of the project's
   own API for what that rule reports, for the rules that point at one
@@ -82,6 +83,7 @@ DEFAULT_SCOPES: Mapping[str, tuple[str, ...]] = {
     'script': (),
     'loader': (),
     'pass': (),
+    'boundary': (),
 }
 
 #: Every scope some rule runs in, or does not run in.

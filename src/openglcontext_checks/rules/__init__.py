@@ -11,6 +11,7 @@ from .ogc131_id_key import IdAsKey
 from .ogc141_gl_in_del import GlInDel
 from .ogc151_gl_state_not_restored import GlStateNotRestored
 from .ogc161_import_time import WorkAtImport
+from .ogc171_api_import_outside_backend import ApiImportOutsideBackend
 from .ogc201_unreasoned_suppression import UnreasonedSuppression
 from .ogc221_skip_in_except import SkipInExcept
 from .ogc222_test_without_assertion import TestWithoutAssertion
@@ -27,6 +28,7 @@ ALL_RULES: tuple[Rule, ...] = (
     GlInDel(),
     GlStateNotRestored(),
     WorkAtImport(),
+    ApiImportOutsideBackend(),
     UnreasonedSuppression(),
     SkipInExcept(),
     TestWithoutAssertion(),

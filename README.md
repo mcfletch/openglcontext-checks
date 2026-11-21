@@ -68,6 +68,7 @@ test = ["tests/**", "**/test_*.py"]   # the modules the test rules run on
 script = ["tools/*.py", "!tools/_*.py"]  # programs run by path; not OGC161
 loader = ["src/game/levels/**"]       # modules reading documents: OGC101, OGC102, OGC111
 pass = ["src/game/render/**"]         # modules that draw: OGC151
+boundary = ["src/game/**"]            # modules held to the API boundary: OGC171
 
 [tool.openglcontext-checks.sanctioned]
 OGC121 = ["game.files.staged_file", "game.files.staged_directory"]
@@ -89,8 +90,9 @@ OGC223 run in, defaults to `tests/**`, `**/test_*.py`, `**/*_test.py` and
 programs: files run by path, whose module level is their start-up, which
 OGC161 does not run on. The `loader` scope (the modules that read values and
 file names out of a document: model and level loaders, the handlers a
-document's extensions name) and the `pass` scope (the modules that draw) are
-empty until a project names them, so OGC101, OGC102, OGC111 and OGC151 report
+document's extensions name), the `pass` scope (the modules that draw) and the
+`boundary` scope (the modules kept from importing a graphics API) are empty
+until a project names them, so OGC101, OGC102, OGC111, OGC151 and OGC171 report
 nothing in a project that has not. An unknown key, an unknown rule code or
 scope, or a value of the wrong type is a configuration error, and the run
 exits 2 naming it.
@@ -354,6 +356,31 @@ BACKEND = os.environ.get('BACKEND', 'glfw')      # OGC161
 
 def backend():
     return os.environ.get('BACKEND', 'glfw')     # not reported
+```
+
+### OGC171: graphics API imported outside a backend, in the boundary scope
+
+In the `boundary` scope: any import of `OpenGL` or `wgpu`, or of a module
+beneath either, at module level, in a function or under `if TYPE_CHECKING:`.
+A relative import is never one. A library that runs on several graphics APIs
+keeps each API's calls in its backend packages, and a module that imports a
+binding elsewhere ties the library to that API. The backend packages are
+exempted with `per-file-ignores`, and so is each module that still imports an
+API, one per line, so that the list shrinks as modules move. An application
+built on the library is outside the scope.
+
+```toml
+[tool.openglcontext-checks.scopes]
+boundary = ["src/game/**"]
+
+[tool.openglcontext-checks.per-file-ignores]
+"src/game/backends/**" = ["OGC171"]
+"src/game/legacy/draw.py" = ["OGC171"]    # not yet moved
+```
+
+```python
+from OpenGL import GL           # OGC171
+from game.render import shading   # not reported
 ```
 
 ### OGC201: suppression without a reason

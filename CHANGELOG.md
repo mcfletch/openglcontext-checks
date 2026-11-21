@@ -15,6 +15,8 @@ compatibility promise.
   whose type is not a contained path is an error (`unchecked-open`).
   OpenGLContext's checked types are refused in every project; the
   `checked-types` and `contained-paths` keys add a project's own.
+- OGC171 (graphics API imported outside a backend), run in the new `boundary`
+  scope.
 - The rules OGC131 (`id()` as a key), OGC141 (GL call in `__del__`), OGC161
   (configuration or I/O at import), OGC201 (suppression without a reason),
   OGC232 (an override renames an inherited parameter), and, in the `test`
