@@ -16,7 +16,9 @@ compatibility promise.
   OpenGLContext's checked types are refused in every project; the
   `checked-types` and `contained-paths` keys add a project's own.
 - OGC171 (graphics API imported outside a backend), run in the new `boundary`
-  scope.
+  scope. It also reports `importlib.import_module`, `import_module` and
+  `__import__` called with a literal module name, and names every API a
+  statement imports.
 - The rules OGC131 (`id()` as a key), OGC141 (GL call in `__del__`), OGC161
   (configuration or I/O at import), OGC201 (suppression without a reason),
   OGC232 (an override renames an inherited parameter), and, in the `test`

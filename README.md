@@ -361,13 +361,23 @@ def backend():
 ### OGC171: graphics API imported outside a backend, in the boundary scope
 
 In the `boundary` scope: any import of `OpenGL` or `wgpu`, or of a module
-beneath either, at module level, in a function or under `if TYPE_CHECKING:`.
-A relative import is never one. A library that runs on several graphics APIs
-keeps each API's calls in its backend packages, and a module that imports a
-binding elsewhere ties the library to that API. The backend packages are
-exempted with `per-file-ignores`, and so is each module that still imports an
-API, one per line, so that the list shrinks as modules move. An application
+beneath either, at module level, in a function, in a `try` or under
+`if TYPE_CHECKING:`. A call naming the module as a string literal is the same
+import: `importlib.import_module('OpenGL.GL')`, `import_module('wgpu')` and
+`__import__('wgpu')`. A relative import is never one. A statement or call is
+reported once and names every API it imports. A library that runs on several
+graphics APIs keeps each API's calls in its backend packages, and a module that
+imports a binding elsewhere ties the library to that API. The backend packages
+are exempted with `per-file-ignores`, and so is each module that still imports
+an API, one per line, so that the list shrinks as modules move. An application
 built on the library is outside the scope.
+
+Not reported: a module name that is not a literal (`import_module(name)`), an
+import function reached by another name (`from importlib import import_module
+as load`), an API read from another module's namespace (`from lib.compat import
+GL`), and a package that only binds the API, such as `OpenGL_accelerate`. Where
+the boundary matters at run time, a test that imports the library with the API
+refused finds what the rule cannot.
 
 ```toml
 [tool.openglcontext-checks.scopes]
